@@ -44,7 +44,7 @@ h1{font-size:34px;line-height:1.15;margin:8px 0 18px;font-weight:800}
 <div class="ctl"><button id="prev">◀ 이전</button><button id="pp">▶ 재생</button><button id="next">다음 ▶</button></div>
 </div>
 <div id="bigs"></div>
-<p class="hint">버튼을 누르면 이 화면에서 바로 노래가 나옵니다. 한 곡이 끝나면 다음 곡으로 넘어가요.</p>
+<p class="hint">빨간 큰 버튼은 유튜브 앱에서 열려요. 화면을 꺼도 계속 나옵니다.<br>아래 곡 버튼은 이 화면에서 바로 나오고, 한 곡이 끝나면 다음 곡으로 넘어가요.</p>
 
 <style>
 h2{font-size:26px;margin:0 0 12px}
@@ -180,7 +180,7 @@ function playIndex(i){
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('.x'))return;
- const a=e.target.closest('a.big,a.song');
+ const a=e.target.closest('a.song'); // 큰 버튼은 유튜브 앱으로(프리미엄 백그라운드 재생), 곡별은 페이지 안 재생
  if(a&&play(a))e.preventDefault();
 });
 $('pp').addEventListener('click',()=>{
