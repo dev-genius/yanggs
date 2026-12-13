@@ -108,7 +108,7 @@ const DEF=[
  {t:'정녕'},
  {t:'친정엄마'},
  {t:'남자의 인생'},
- {t:'안 볼 때 없을 때',v:'avm6fd1RL-w'},
+ {t:'안 볼 때 없을 때'},
  {t:'파랑새',v:'ISghMKAvPng'},
  {t:'당신 편',v:'cb8xFg63fkU'},
  {t:'뜨개옷',v:'oAnYVLnC_Uo'},
@@ -130,7 +130,7 @@ const DEF=[
  {t:'빗속을 둘이서',v:'pa2So92kquc'},
  {t:'거짓말'}
 ];
-const KEY='hyw-songs-v4',PKEY='hyw-playlist-v1';
+const KEY='hyw-songs-v5',PKEY='hyw-playlist-v1';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const search=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
@@ -244,8 +244,9 @@ window.onYouTubeIframeAPIReady=()=>{
     $('pp').textContent=isPlaying?'❚❚ 멈춤':'▶ 재생';
     if(ev.data===0&&cur>=0)playIndex(cur+1); // 곡이 끝나면 다음 곡
    },
-   onError:()=>{ // 이 사이트에서 재생이 막힌 영상이면 유튜브 앱으로 열기
-    if(curV)location.href=app(watch(curV));
+   onError:()=>{ // 비공개·삭제·재생 막힘 → 유튜브 앱에서 '황영웅 + 곡명' 검색으로 열기
+    if(cur>=0&&list[cur])location.href=app(search(SINGER+' '+list[cur].t));
+    else if(curV)location.href=app(watch(curV));
    }
   }
  });
