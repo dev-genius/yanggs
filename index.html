@@ -98,6 +98,7 @@ body.edit .song{opacity:.9}
 const SINGER='황영웅';
 // 연속 듣기 (긴 노래모음 영상: 누르면 바로 재생)
 const BIG=[
+ {t:'내 재생목록<br>계속 듣기',list:'PLJAymRGviKdo'}, // 사위가 만든 '황영웅노래' 재생목록
  {t:'노래모음 100분<br>계속 듣기',v:'Rsw-zC619Dg'},
  {t:'신곡 12곡<br>연속 듣기',v:'HQb2Ie0VuhQ'}
 ];
@@ -161,7 +162,7 @@ function drawBig(){
  const id=plId(pl),v=vId(pl);
  const mine=id?[{t:'내 재생목록<br>계속 듣기',u:v?watch(v)+'&list='+id:'https://www.youtube.com/playlist?list='+id}]:[];
  if(id)mine[0].list=id,mine[0].v=v;
- $('bigs').innerHTML=mine.concat(BIG.map(b=>({t:b.t,u:watch(b.v),v:b.v}))).map(b=>`<a class="big" href="${esc(app(b.u))}" data-v="${esc(b.v||'')}" data-list="${esc(b.list||'')}" data-t="${esc(b.t.replace('<br>',' '))}">${icon}<span>${b.t}</span></a>`).join('');
+ $('bigs').innerHTML=mine.concat(BIG.map(b=>({t:b.t,u:b.list?'https://www.youtube.com/watch?list='+b.list:watch(b.v),v:b.v||'',list:b.list||''}))).map(b=>`<a class="big" href="${esc(app(b.u))}" data-v="${esc(b.v||'')}" data-list="${esc(b.list||'')}" data-t="${esc(b.t.replace('<br>',' '))}">${icon}<span>${b.t}</span></a>`).join('');
  $('plMsg').textContent=id?(v?'연결됨: 맨 위 버튼을 누르면 재생목록이 바로 재생됩니다.':'연결됨. 다만 재생목록 화면만 열려요. 첫 곡을 튼 상태의 링크를 넣으면 바로 재생됩니다.'):'';
  if(id)$('plUrl').value=pl;
 }
